@@ -85,28 +85,81 @@ export default function Home() {
         />
         <div className="grid xl:grid-cols-2 gap-6">
           {projects.map((project, index) => (
-            <GlassCard key={project.name} className="h-full border border-white/10 bg-white/5 overflow-hidden">
+            <GlassCard key={project.name} tilt className="h-full border border-white/10 bg-white/5 overflow-hidden group">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
-                transition={{ delay: index * 0.08 }}
+                whileHover={{ y: -4 }}
+                transition={{ delay: index * 0.08, type: 'spring', stiffness: 180, damping: 18 }}
                 className="space-y-5 p-6"
               >
-                <div className={`rounded-3xl border border-white/10 bg-gradient-to-br ${project.accent} p-4 shadow-[0_18px_70px_rgba(0,0,0,0.28)]`}>
-                  <div className="overflow-hidden rounded-2xl bg-[#0b1220]/85 border border-white/10">
-                    <img
-                      src={project.image}
-                      alt={project.name}
-                      className="h-52 w-full object-cover"
-                    />
+                <div className="flex items-start gap-4">
+                  <motion.div
+                    whileHover={{ scale: 1.06, rotate: 2 }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+                    className={`shrink-0 rounded-2xl border border-white/10 bg-gradient-to-br ${project.accent} p-2 shadow-[0_18px_50px_rgba(0,0,0,0.24)]`}
+                  >
+                    <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl bg-[#0b1220]/85 border border-white/10">
+                      <img
+                        src={project.image}
+                        alt={project.name}
+                        className="h-11 w-11 object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.28)] transition-transform duration-300 group-hover:scale-110"
+                      />
+                    </div>
+                  </motion.div>
+
+                  <div className="min-w-0 flex-1 pt-1">
+                    <motion.h3
+                      initial={{ opacity: 0, x: 12 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.3 }}
+                      transition={{ delay: index * 0.08 + 0.05 }}
+                      className="text-2xl font-semibold"
+                    >
+                      {project.name}
+                    </motion.h3>
+                    <motion.p
+                      initial={{ opacity: 0, x: 12 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.3 }}
+                      transition={{ delay: index * 0.08 + 0.1 }}
+                      className="mt-1 text-gray-400 text-sm uppercase tracking-[0.25em]"
+                    >
+                      {project.role}
+                    </motion.p>
                   </div>
                 </div>
-                <div>
-                  <h3 className="text-2xl font-semibold">{project.name}</h3>
-                  <p className="mt-1 text-gray-400 text-sm uppercase tracking-[0.25em]">{project.role}</p>
-                </div>
-                <p className="text-gray-300 leading-7">{project.description}</p>
+                <motion.p
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ delay: index * 0.08 + 0.12 }}
+                  className="text-gray-300 leading-7"
+                >
+                  {project.description}
+                </motion.p>
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ delay: index * 0.08 + 0.16 }}
+                  className="flex flex-wrap gap-2.5 pt-1"
+                >
+                  {project.tech.map((tech, techIndex) => (
+                    <motion.span
+                      key={tech}
+                      initial={{ opacity: 0, y: 8 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.3 }}
+                      transition={{ delay: index * 0.08 + 0.2 + techIndex * 0.03 }}
+                      whileHover={{ y: -2, scale: 1.03 }}
+                      className="rounded-full border border-white/10 bg-white/8 px-3 py-1 text-sm text-gray-200"
+                    >
+                      {tech}
+                    </motion.span>
+                  ))}
+                </motion.div>
                 <div className="flex flex-wrap gap-3 pt-1">
                   <a href={project.live} target="_blank" rel="noreferrer" className="px-4 py-2 rounded-lg project-cta text-sm hover:scale-[1.02] transition">
                     Live Demo
