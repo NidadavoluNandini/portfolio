@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+/* Basic futuristic background gradient */
+.dark {
+  background: radial-gradient(ellipse at center, rgba(33,33,33,1) 0%, rgba(6,6,15,1) 70%);
+}
+
+/* Utility glow */
+.neon-glow {
+  box-shadow: 0 6px 30px rgba(0,230,255,0.12), 0 0 60px rgba(124,77,255,0.06);
+}
+
+/* Smooth scrolling */
+html { scroll-behavior: smooth; }
+
+/* 3D tilt preserve */
+.tilt-card { transform-style: preserve-3d; }
+
+/* Cursor adjustments */
+body { cursor: none; }
+
+/* Keyframes for gentle float */
+@keyframes floaty { 0% { transform: translateY(0);} 50% { transform: translateY(-8px);} 100% { transform: translateY(0);} }
+
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+:root {
+  --bg-900: #05060b;
+  --glass: rgba(255,255,255,0.04);
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(0,230,255,0.04), transparent 8%), radial-gradient(1000px 500px at 90% 90%, rgba(124,77,255,0.04), transparent 10%), #02020a;
+  color: #e6eef8;
+}
+
+.btn-neon {
+  background: linear-gradient(90deg, rgba(0,230,255,0.06), rgba(124,77,255,0.06));
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 6px 28px rgba(0,230,255,0.06);
+}
+
+.glass-border {
+  border: 1px solid rgba(255,255,255,0.04);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+
+.hero-gradient {
+  background: linear-gradient(120deg, rgba(0,230,255,0.02), rgba(124,77,255,0.02));
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift { 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
+
+.project-cta {
+  background: linear-gradient(90deg, rgba(0,230,255,0.08), rgba(124,77,255,0.08));
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* improved scrollbar for dark theme */
+*::-webkit-scrollbar { height: 8px; width: 8px }
+*::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 999px }
+
+

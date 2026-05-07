@@ -1,0 +1,18 @@
+<svg width="1200" height="700" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="1200" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10B981"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" rx="48" fill="url(#g3)"/>
+  <rect x="160" y="150" width="880" height="400" rx="36" fill="#09131C" fill-opacity="0.70" stroke="white" stroke-opacity="0.16"/>
+  <rect x="220" y="210" width="320" height="30" rx="15" fill="white" fill-opacity="0.20"/>
+  <rect x="220" y="260" width="580" height="20" rx="10" fill="white" fill-opacity="0.14"/>
+  <rect x="220" y="310" width="220" height="160" rx="24" fill="#34D399" fill-opacity="0.18"/>
+  <rect x="470" y="310" width="220" height="160" rx="24" fill="#2DD4BF" fill-opacity="0.18"/>
+  <rect x="720" y="310" width="220" height="160" rx="24" fill="#60A5FA" fill-opacity="0.18"/>
+  <path d="M860 220L920 280L860 340L800 280L860 220Z" fill="white" fill-opacity="0.18"/>
+  <text x="220" y="514" fill="white" fill-opacity="0.92" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700">Campus Mess</text>
+  <text x="220" y="566" fill="white" fill-opacity="0.74" font-family="Arial, Helvetica, sans-serif" font-size="28">Complaint tracking and monitoring</text>
+</svg>
